@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wiki Blox Fruit Stock</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+ <h1>Wiki Blox Fruit Stock</h1>
+ <p class="sub">Página no oficial hecha por fans. Sin vínculo con Roblox ni con los creadores del juego.</p>
+  </header>
+
+  <section class="timer-box">
+ <span>Próximo reinicio del stock en:</span>
+ <strong id="timer">--:--:--</strong>
+  </section>
+
+  <section>
+ <h2>Stock actual</h2>
+ <p class="updated">Última actualización: <span id="lastUpdate">sin datos</span></p>
+ <table>
+ <thead>
+ <tr>
+ <th>Fruta</th>
+ <th>Precio (Beli)</th>
+ <th>Valor trade</th>
+ <th>Demanda</th>
+ </tr>
+ </thead>
+ <tbody id="stockBody"></tbody>
+ </table>
+  </section><section>
+ <h2>Catálogo completo</h2>
+ <input type="text" id="buscador" placeholder="Buscar fruta...">
+ <table>
+ <thead>
+ <tr>
+ <th>Fruta</th>
+ <th>Precio (Beli)</th>
+ <th>Valor trade</th>
+ </tr>
+ </thead>
+ <tbody id="catalogoBody"></tbody>
+ </table>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
