@@ -3,15 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Wiki Blox Fruits & Stock Oficial</title>
+<title>Wiki Blox Fruits, Stock & Calculadora de Trades</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Arial,sans-serif;}
 body{background-color:#080b12;color:#f0f6fc;padding:16px;}
 .oculto{display:none!important;}
-.encabezado{max-width:1100px;margin:0 auto 25px auto;text-align:center;}
+.encabezado{max-width:1100px;margin:0 auto 20px auto;text-align:center;}
 .encabezado h1{font-size:1.85rem;color:#38bdf8;text-shadow:0 0 12px rgba(56,189,248,0.5);margin-bottom:6px;}
 .fecha{color:#94a3b8;font-size:0.95rem;margin-bottom:4px;}
 .estado-api{color:#fbbf24;font-size:0.85rem;margin-bottom:14px;font-weight:bold;}
+.nav-tabs{display:flex;justify-content:center;gap:10px;margin-bottom:16px;flex-wrap:wrap;}
+.tab-btn{padding:11px 20px;border-radius:12px;border:2px solid #334155;background-color:#0f172a;color:#94a3b8;font-weight:bold;font-size:0.95rem;cursor:pointer;}
+.tab-btn.activa{border-color:#38bdf8;background-color:#1e293b;color:#38bdf8;box-shadow:0 0 12px rgba(56,189,248,0.3);}
 .barra-admin{background-color:#059669;color:#fff;padding:8px 16px;border-radius:10px;display:inline-flex;align-items:center;gap:12px;margin-bottom:14px;font-weight:bold;font-size:0.85rem;}
 .barra-admin button{background-color:#064e3b;color:#fff;border:none;padding:4px 10px;border-radius:6px;cursor:pointer;font-weight:bold;}
 .doble-panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-bottom:16px;}
@@ -60,26 +63,55 @@ body{background-color:#080b12;color:#f0f6fc;padding:16px;}
 .fruta-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
 .fruta-top h3{color:#fff;font-size:1.05rem;}
 .tipo{font-size:0.72rem;background-color:#0f172a;color:#38bdf8;padding:3px 7px;border-radius:6px;}
-.precio{color:#34d399;font-weight:bold;font-size:0.88rem;margin-bottom:8px;}
+.precio{color:#34d399;font-weight:bold;font-size:0.85rem;margin-bottom:3px;}
+.valor-trade{color:#fbbf24;font-weight:bold;font-size:0.85rem;margin-bottom:8px;}
 .estado-publico{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px;}
 .tag-st{font-size:0.72rem;padding:3px 7px;border-radius:6px;font-weight:bold;}
 .tag-norm{background-color:#d97706;color:#fff;}
 .tag-mir{background-color:#0891b2;color:#fff;}
 .tag-off{background-color:#0f172a;color:#64748b;}
-.botones-admin{display:flex;gap:6px;margin-top:8px;padding-top:8px;border-top:1px dashed #334155;}
-.btn-st{flex:1;padding:7px 4px;border-radius:7px;border:1px solid #475569;background-color:#0f172a;color:#cbd5e1;font-size:0.78rem;font-weight:bold;cursor:pointer;}
+.botones-admin{display:flex;gap:5px;margin-top:8px;padding-top:8px;border-top:1px dashed #334155;flex-wrap:wrap;}
+.btn-st{flex:1;padding:6px 4px;border-radius:7px;border:1px solid #475569;background-color:#0f172a;color:#cbd5e1;font-size:0.74rem;font-weight:bold;cursor:pointer;}
 .btn-st.activo-norm{background-color:#d97706;border-color:#fbbf24;color:#fff;}
 .btn-st.activo-mir{background-color:#0891b2;border-color:#22d3ee;color:#fff;}
+.btn-val{border-color:#a855f7;color:#d8b4fe;}
+/* CALCULADORA DE TRADES */
+.trade-box{max-width:1100px;margin:0 auto;background-color:#0f172a;border:2px solid #a855f7;border-radius:16px;padding:18px;box-shadow:0 0 18px rgba(168,85,247,0.2);}
+.trade-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:16px;}
+.lado-trade{background-color:#1e293b;border:1px solid #334155;border-radius:12px;padding:14px;}
+.lado-trade h3{margin-bottom:10px;font-size:1.1rem;}
+.tu-lado h3{color:#38bdf8;}
+.su-lado h3{color:#f472b6;}
+.slots-trade{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;}
+.slot-item{background-color:#0f172a;border:1px dashed #475569;border-radius:8px;padding:10px;text-align:center;min-height:58px;display:flex;flex-direction:column;justify-content:center;align-items:center;cursor:pointer;}
+.slot-lleno{border-style:solid;border-color:#fbbf24;}
+.slot-lleno strong{color:#fff;font-size:0.9rem;}
+.slot-lleno span{color:#fbbf24;font-size:0.75rem;}
+.resumen-lado{font-size:0.88rem;color:#cbd5e1;line-height:1.5;}
+.resultado-veredicto{text-align:center;padding:14px;border-radius:12px;background-color:#1e293b;border:1px solid #475569;margin-bottom:16px;}
+.veredicto-badge{font-size:1.3rem;font-weight:bold;margin-bottom:4px;}
+.selector-trade{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:12px;}
+.selector-trade select,.selector-trade button{padding:10px 14px;border-radius:8px;border:1px solid #475569;background-color:#1e293b;color:#fff;font-weight:bold;cursor:pointer;}
+.btn-add-tu{border-color:#38bdf8!important;color:#38bdf8!important;}
+.btn-add-su{border-color:#f472b6!important;color:#f472b6!important;}
 .pie-pagina{text-align:center;margin-top:30px;padding:20px;color:#64748b;font-size:0.85rem;}
 .btn-admin-login{margin-top:10px;background-color:#1e293b;border:1px solid #38bdf8;color:#38bdf8;padding:8px 16px;border-radius:8px;cursor:pointer;font-size:0.85rem;font-weight:bold;}
 </style>
 </head>
 <body>
 <header class="encabezado">
-<h1>🏴‍☠️ BLOX FRUITS WIKI & STOCK</h1>
+<h1>🏴‍☠️ BLOX FRUITS WIKI, STOCK & TRADES</h1>
 <p id="fecha-actual" class="fecha">Cargando fecha...</p>
 <p id="estado-api" class="estado-api">🔄 Conectando con el stock en vivo...</p>
 <div id="barra-admin" class="barra-admin oculto"><span>👑 MODO ADMIN ACTIVO</span><button onclick="cerrarAdmin()">Cerrar</button></div>
+<nav class="nav-tabs">
+<button id="tab-wiki" class="tab-btn activa" onclick="cambiarVista('wiki')">🔥 Stock & Wiki (42)</button>
+<button id="tab-trade" class="tab-btn" onclick="cambiarVista('trade')">⚖️ Calculadora de Trades</button>
+</nav>
+</header>
+
+<div id="vista-wiki">
+<section class="encabezado" style="margin-bottom:18px;">
 <div class="doble-panel">
 <section class="panel-stock normal-panel">
 <div class="stock-header"><h2>🔥 STOCK NORMAL (4H)</h2><div class="reloj-box"><span>Cambio en:</span><strong id="reloj-normal">03:59:59</strong></div></div>
@@ -95,12 +127,9 @@ body{background-color:#080b12;color:#f0f6fc;padding:16px;}
 <button id="btn-solo-stock" onclick="alternarSoloStock()">🔥 Ver solo en Stock: OFF</button>
 <button id="btn-sync" onclick="sincronizarStockReal()">🔄 Actualizar Stock</button>
 </div>
-</header>
+</section>
 <main id="contenedor-tableros" class="contenedor-tableros"></main>
-<footer class="pie-pagina">
-<p>Wiki Blox Fruits • 42 Frutas Oficiales</p>
-<button class="btn-admin-login" onclick="activarAdmin()">🔒 Modo Admin</button>
-</footer>
-<script src="script.js?v=11"></script>
-</body>
-</html>
+</div>
+
+<div id="vista-trade" class="oculto">
+<section class="trade-box">
