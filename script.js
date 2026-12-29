@@ -1,5 +1,4 @@
-// ==== DATOS: edita esto cada vez que cambia el stock ====const fechaStock =
-new Date().toLocaleDateString("es-CO");
+const fechaStock = new Date().toLocaleDateString("es-CO");
 const catalogo = [
   { nombre: "Dragon", precio: 15000000, valor: "2.6B", demanda: "10/10", tendencia: "Sube" },
   { nombre: "Leopard", precio: 12000000, valor: "2.2B", demanda: "9/10", tendencia: "Sube" },
