@@ -34,11 +34,10 @@ const catalogo = [
   { nombre: "Chop", precio: 400000, valor: "220M", demanda: "1/10", tendencia: "Baja" }
 ];
 
-// ==== RENDER: pinta la tabla del catálogo ====
-const cuerpoTabla = document.getElementById("cuerpo-tabla");
+const cuerpoTabla = document. getElementById("cuerpo-tabla"); 
 
 function pintarTabla(lista) {
-  cuerpoTabla.innerHTML = "";
+   cuerpoTabla.innerHTML = "";
   lista.forEach(f => {
  const fila = document.createElement("tr");
  fila.innerHTML = `
