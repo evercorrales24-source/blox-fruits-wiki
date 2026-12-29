@@ -1,40 +1,73 @@
 const CLAVE_ADMIN="admin1234";
 let esAdmin=sessionStorage.getItem('bfAdmin')==='1';
 let soloStock=false;
+let ofertaTu=[];
+let ofertaSu=[];
 const DATOS=[
 ["mitica","👑 FRUTAS MÍTICAS (14)","Máxima Rareza",[
-["Dragon","Bestia","$15,000,000","5,000",0,0],["Control","Natural","$9,000,000","4,000",0,0],
-["Kitsune","Bestia","$8,000,000","4,000",0,0],["Magnet","Natural","$6,000,000","3,500",0,0],
-["Venom","Natural","$6,000,000","3,500",0,0],["Tiger","Bestia","$5,000,000","3,000",0,0],
-["Yeti","Bestia","$5,000,000","3,000",0,0],["Spirit","Natural","$3,400,000","2,550",0,0],
-["Gas","Elemental","$3,200,000","2,500",0,0],["Shadow","Natural","$2,900,000","2,425",0,0],
-["Dough","Elemental","$2,800,000","2,400",0,0],["Mammoth","Bestia","$2,700,000","2,350",0,0],
-["T-Rex","Bestia","$2,700,000","2,350",0,0],["Gravity","Natural","$2,500,000","2,300",0,0]
+["Dragon","Bestia","$15,000,000","5,000",0,0,450000000,15000000],
+["Control","Natural","$9,000,000","4,000",0,0,120000000,9000000],
+["Kitsune","Bestia","$8,000,000","4,000",0,0,185000000,8000000],
+["Magnet","Natural","$6,000,000","3,500",0,0,95000000,6000000],
+["Venom","Natural","$6,000,000","3,500",0,0,85000000,6000000],
+["Tiger","Bestia","$5,000,000","3,000",0,0,75000000,5000000],
+["Yeti","Bestia","$5,000,000","3,000",0,0,115000000,5000000],
+["Spirit","Natural","$3,400,000","2,550",0,0,12000000,3400000],
+["Gas","Elemental","$3,200,000","2,500",0,0,65000000,3200000],
+["Shadow","Natural","$2,900,000","2,425",0,0,7000000,2900000],
+["Dough","Elemental","$2,800,000","2,400",0,0,30000000,2800000],
+["Mammoth","Bestia","$2,700,000","2,350",0,0,10000000,2700000],
+["T-Rex","Bestia","$2,700,000","2,350",0,0,22000000,2700000],
+["Gravity","Natural","$2,500,000","2,300",0,0,4000000,2500000]
 ]],
 ["legendaria","⚡ FRUTAS LEGENDARIAS (11)","Alto Poder",[
-["Blizzard","Elemental","$2,400,000","2,250",0,0],["Pain","Natural","$2,300,000","2,200",0,0],
-["Lightning","Elemental","$2,100,000","2,100",0,0],["Portal","Natural","$1,900,000","2,000",0,1],
-["Phoenix","Bestia","$1,800,000","2,000",0,0],["Sound","Natural","$1,700,000","1,900",0,0],
-["Spider","Natural","$1,500,000","1,800",0,0],["Creation","Natural","$1,400,000","1,750",1,0],
-["Love","Natural","$1,300,000","1,700",0,0],["Buddha","Bestia","$1,200,000","1,650",0,0],
-["Quake","Natural","$1,000,000","1,500",0,1]
+["Blizzard","Elemental","$2,400,000","2,250",0,0,5500000,2400000],
+["Pain","Natural","$2,300,000","2,200",0,0,2500000,2300000],
+["Lightning","Elemental","$2,100,000","2,100",0,0,9500000,2100000],
+["Portal","Natural","$1,900,000","2,000",0,1,11000000,1900000],
+["Phoenix","Bestia","$1,800,000","2,000",0,0,3200000,1800000],
+["Sound","Natural","$1,700,000","1,900",0,0,3000000,1700000],
+["Spider","Natural","$1,500,000","1,800",0,0,1800000,1500000],
+["Creation","Natural","$1,400,000","1,750",1,0,4500000,1400000],
+["Love","Natural","$1,300,000","1,700",0,0,1700000,1300000],
+["Buddha","Bestia","$1,200,000","1,650",0,0,11500000,1200000],
+["Quake","Natural","$1,000,000","1,500",0,1,1200000,1000000]
 ]],
 ["rara","🔮 FRUTAS RARAS (4)","Muy Versátiles",[
-["Magma","Elemental","$960,000","1,300",0,0],["Ghost","Natural","$940,000","1,275",1,0],
-["Rubber","Natural","$750,000","1,200",1,0],["Light","Elemental","$650,000","1,100",1,1]
+["Magma","Elemental","$960,000","1,300",0,0,1300000,960000],
+["Ghost","Natural","$940,000","1,275",1,0,950000,940000],
+["Rubber","Natural","$750,000","1,200",1,0,750000,750000],
+["Light","Elemental","$650,000","1,100",1,1,900000,650000]
 ]],
 ["pococomun","💎 FRUTAS POCO COMUNES (6)","Ideales para Farmear",[
-["Diamond","Natural","$600,000","1,000",0,0],["Eagle","Bestia","$550,000","975",0,0],
-["Dark","Elemental","$500,000","950",1,0],["Sand","Elemental","$420,000","850",0,0],
-["Ice","Elemental","$350,000","750",0,0],["Flame","Elemental","$250,000","550",0,1]
+["Diamond","Natural","$600,000","1,000",0,0,650000,600000],
+["Eagle","Bestia","$550,000","975",0,0,600000,550000],
+["Dark","Elemental","$500,000","950",1,0,500000,500000],
+["Sand","Elemental","$420,000","850",0,0,420000,420000],
+["Ice","Elemental","$350,000","750",0,0,550000,350000],
+["Flame","Elemental","$250,000","550",0,1,250000,250000]
 ]],
 ["comun","🍃 FRUTAS COMUNES (7)","Básicas / Económicas",[
-["Spike","Natural","$180,000","380",0,0],["Smoke","Elemental","$100,000","250",1,0],
-["Bomb","Natural","$80,000","220",1,1],["Spring","Natural","$60,000","180",0,0],
-["Blade","Natural","$30,000","100",0,0],["Spin","Natural","$7,500","75",1,1],
-["Rocket","Natural","$5,000","50",1,1]
+["Spike","Natural","$180,000","380",0,0,180000,180000],
+["Smoke","Elemental","$100,000","250",1,0,100000,100000],
+["Bomb","Natural","$80,000","220",1,1,80000,80000],
+["Spring","Natural","$60,000","180",0,0,60000,60000],
+["Blade","Natural","$30,000","100",0,0,30000,30000],
+["Spin","Natural","$7,500","75",1,1,7500,7500],
+["Rocket","Natural","$5,000","50",1,1,5000,5000]
 ]]
 ];
+function formatoNum(n){
+if(n>=1000000)return (n/1000000).toFixed(n%1000000===0?0:1)+"M";
+if(n>=1000)return (n/1000).toFixed(0)+"K";
+return n.toString();
+}
+function cambiarVista(v){
+document.getElementById('vista-wiki').classList.toggle('oculto',v!=='wiki');
+document.getElementById('vista-trade').classList.toggle('oculto',v!=='trade');
+document.getElementById('tab-wiki').classList.toggle('activa',v==='wiki');
+document.getElementById('tab-trade').classList.toggle('activa',v==='trade');
+}
 function actualizarFecha(){
 document.getElementById('fecha-actual').textContent="📅 "+new Date().toLocaleDateString('es-ES',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
 }
@@ -47,12 +80,18 @@ if(m==="59"&&s==="58")sincronizarStockReal();
 function iniciar(){
 actualizarFecha();reloj();setInterval(reloj,1000);
 const cont=document.getElementById('contenedor-tableros');
-const mem=JSON.parse(localStorage.getItem('bfStockV11')||'{}');
-cont.innerHTML=DATOS.map(([cat,tit,sub,lista])=>`<section class="tablero ${cat}"><div class="tablero-titulo"><h2>${tit}</h2><span>${sub}</span></div><div class="grid-frutas">${lista.map(([n,t,b,r,sn,sm])=>{
-const st=mem[n]||[sn,sm];
-return `<div class="fruta-card" data-nombre="${n}" data-normal="${!!st[0]}" data-mirage="${!!st[1]}" data-precio="${b}"><div class="fruta-top"><h3>${n}</h3><span class="tipo">${t}</span></div><p class="precio">💰 ${b} | ${r} R$</p><div class="estado-publico"></div><div class="botones-admin ${esAdmin?'':'oculto'}"><button class="btn-st btn-norm" onclick="cambiar(this,'normal')">➕ Normal</button><button class="btn-st btn-mir" onclick="cambiar(this,'mirage')">🏝️ Mirage</button></div></div>`;
+const sel=document.getElementById('select-fruta-trade');
+const mem=JSON.parse(localStorage.getItem('bfStockTradeV16')||'{}');
+sel.innerHTML='';
+cont.innerHTML=DATOS.map(([cat,tit,sub,lista])=>`<section class="tablero ${cat}"><div class="tablero-titulo"><h2>${tit}</h2><span>${sub}</span></div><div class="grid-frutas">${lista.map(([n,t,b,r,sn,sm,vt,bn])=>{
+const reg=mem[n];
+const norm=reg?reg[0]:sn;
+const mir=reg?reg[1]:sm;
+const valT=reg&&reg[2]?reg[2]:vt;
+sel.innerHTML+=`<option value="${n}|${valT}|${bn}">${n} (Trade: ${formatoNum(valT)})</option>`;
+return `<div class="fruta-card" data-nombre="${n}" data-normal="${!!norm}" data-mirage="${!!mir}" data-precio="${b}" data-trade="${valT}" data-beli="${bn}"><div class="fruta-top"><h3>${n}</h3><span class="tipo">${t}</span></div><p class="precio">💰 ${b} | ${r} R$</p><p class="valor-trade">⚖️ Valor Trade: <span>${formatoNum(valT)}</span></p><div class="estado-publico"></div><div class="botones-admin ${esAdmin?'':'oculto'}"><button class="btn-st btn-norm" onclick="cambiar(this,'normal')">➕ Normal</button><button class="btn-st btn-mir" onclick="cambiar(this,'mirage')">🏝️ Mirage</button><button class="btn-st btn-val" onclick="editarTrade(this)">✏️ Valor</button></div></div>`;
 }).join('')}</div></section>`).join('');
-aplicarAdmin();pintar();sincronizarStockReal();
+aplicarAdmin();pintar();renderizarTrade();sincronizarStockReal();
 }
 async function sincronizarStockReal(){
 const est=document.getElementById('estado-api');
@@ -74,7 +113,7 @@ est.textContent="🟢 Stock Real Sincronizado Automáticamente";est.style.color=
 return;
 }
 }catch(e){}
-est.textContent="🟡 Stock Activo (Sincronizado / Modo Admin listo)";est.style.color="#fbbf24";
+est.textContent="🟡 Stock Activo & Calculadora de Trades Lista";est.style.color="#fbbf24";
 }
 function activarAdmin(){
 const p=prompt("Contraseña Admin:");
@@ -85,6 +124,13 @@ function cerrarAdmin(){esAdmin=false;sessionStorage.removeItem('bfAdmin');aplica
 function aplicarAdmin(){
 document.getElementById('barra-admin').classList.toggle('oculto',!esAdmin);
 document.querySelectorAll('.botones-admin').forEach(x=>x.classList.toggle('oculto',!esAdmin));
+}
+function guardarMemoria(){
+const mem={};
+document.querySelectorAll('.fruta-card').forEach(x=>{
+mem[x.dataset.nombre]=[x.dataset.normal==="true"?1:0,x.dataset.mirage==="true"?1:0,Number(x.dataset.trade)];
+});
+localStorage.setItem('bfStockTradeV16',JSON.stringify(mem));
 }
 function pintar(){
 const cN=document.getElementById('lista-stock-normal'),cM=document.getElementById('lista-stock-mirage');
@@ -106,10 +152,17 @@ function cambiar(btn,tienda){
 if(!esAdmin)return;
 const c=btn.closest('.fruta-card');
 c.dataset[tienda]=c.dataset[tienda]==="true"?"false":"true";
-const mem={};
-document.querySelectorAll('.fruta-card').forEach(x=>mem[x.dataset.nombre]=[x.dataset.normal==="true"?1:0,x.dataset.mirage==="true"?1:0]);
-localStorage.setItem('bfStockV11',JSON.stringify(mem));
-pintar();filtrarFrutas();
+guardarMemoria();pintar();filtrarFrutas();
+}
+function editarTrade(btn){
+if(!esAdmin)return;
+const c=btn.closest('.fruta-card');
+const nuevo=prompt("Nuevo valor de tradeo numérico para "+c.dataset.nombre+" (ej: 30000000):",c.dataset.trade);
+if(nuevo&&!isNaN(nuevo)){
+c.dataset.trade=Number(nuevo);
+c.querySelector('.valor-trade span').textContent=formatoNum(Number(nuevo));
+guardarMemoria();
+}
 }
 function alternarSoloStock(){
 soloStock=!soloStock;
@@ -129,4 +182,11 @@ c.style.display=ok?'block':'none';if(ok)v++;
 tab.style.display=v?'block':'none';
 });
 }
-iniciar();
+function agregarAlTrade(lado){
+const val=document.getElementById('select-fruta-trade').value.split('|');
+const item={n:val[0],t:Number(val[1]),b:Number(val[2])};
+if(lado==='tu'&&ofertaTu.length<4)ofertaTu.push(item);
+if(lado==='su'&&ofertaSu.length<4)ofertaSu.push(item);
+renderizarTrade();
+}
+function quitarDelTrade(lado,idx){
