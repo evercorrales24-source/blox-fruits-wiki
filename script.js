@@ -34,11 +34,15 @@ const catalogo = [
   { nombre: "Chop", precio: 400000, valor: "220M", demanda: "1/10", tendencia: "Baja" }
 ];
 
-const cuerpoTabla = document. getElementById("cuerpo-tabla"); 
+const cuerpoTabla = document.getElementById("cuerpo-tabla");
 
 function pintarTabla(lista) {
-   cuerpoTabla.innerHTML = "";
+  cuerpoTabla.innerHTML = "";
   lista.forEach(f => {
+ const hay = enStock.includes(f.nombre);
+ const estado = hay ? "En stock" : "Sin stock";
+ const clase = hay ? "en-stock" : "sin-stock";
+
  const fila = document.createElement("tr");
  fila.innerHTML = `
  <td>${f.nombre}</td>
@@ -46,6 +50,7 @@ function pintarTabla(lista) {
  <td>${f.valor}</td>
  <td>${f.demanda}</td>
  <td>${f.tendencia}</td>
+ <td class="${clase}">${estado}</td>
  `;
  cuerpoTabla.appendChild(fila);
   });
