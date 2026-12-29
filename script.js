@@ -1,0 +1,70 @@
+// ==== DATOS: edita esto cada vez que cambie el stock ====
+const stockActual = {
+  actualizado: "2026-12-28 17:00 UTC",
+  frutas: [
+ { nombre: "Dragon", precio: 3500000, valor: "3.5B", demanda: "10/10" },
+ { nombre: "Leopard", precio: 5000000, valor: "4.0B", demanda: "9/10" },
+ { nombre: "Venom", precio: 3000000, valor: "2.5B", demanda: "8/10" }
+  ]
+};
+
+const catalogo = [
+  { nombre: "Dragon", precio: 3500000, valor: "3.5B", demanda: "10/10", tendencia: "Sube" },
+  { nombre: "Leopard", precio: 5000000, valor: "4.0B", demanda: "9/10", tendencia: "Estable" },
+  { nombre: "Venom", precio: 3000000, valor: "2.5B", demanda: "8/10", tendencia: "Sube" },
+  { nombre: "Dough", precio: 2800000, valor: "2.2B", demanda: "7/10", tendencia: "Baja" },
+  { nombre: "Mammoth", precio: 2700000, valor: "2.0B", demanda: "7/10", tendencia: "Estable" },
+  { nombre: "T-Rex", precio: 2700000, valor: "2.0B", demanda: "6/10", tendencia: "Sube" },
+  { nombre: "Shadow", precio: 2400000, valor: "1.8B", demanda: "6/10", tendencia: "Baja" },
+  { nombre: "Buddha", precio: 2200000, valor: "1.5B", demanda: "5/10", tendencia: "Estable" },
+  { nombre: "Control", precio: 2000000, valor: "1.3B", demanda: "5/10", tendencia: "Sube" },
+  { nombre: "Spirit", precio: 1900000, valor: "1.2B", demanda: "5/10", tendencia: "Estable" },
+  { nombre: "Gravity", precio: 1800000, valor: "1.1B", demanda: "4/10", tendencia: "Baja" },
+  { nombre: "Portal", precio: 1700000, valor: "1.0B", demanda: "4/10", tendencia: "Sube" },
+  { nombre: "Rumble", precio: 1600000, valor: "900M", demanda: "4/10", tendencia: "Estable" },
+  { nombre: "Blizzard", precio: 1500000, valor: "850M", demanda: "3/10", tendencia: "Baja" },
+  { nombre: "Phoenix", precio: 1400000, valor: "800M", demanda: "3/10", tendencia: "Sube" },
+  { nombre: "Sound", precio: 1300000, valor: "750M", demanda: "3/10", tendencia: "Estable" },
+  { nombre: "Rubber", precio: 1200000, valor: "700M", demanda: "2/10", tendencia: "Baja" },
+  { nombre: "Barrier", precio: 1100000, valor: "650M", demanda: "2/10", tendencia: "Estable" },
+  { nombre: "Magma", precio: 1000000, valor: "600M", demanda: "2/10", tendencia: "Sube" },
+  { nombre: "Ice", precio: 900000, valor: "550M", demanda: "1/10", tendencia: "Baja" },
+  { nombre: "Sand", precio: 850000, valor: "500M", demanda: "1/10", tendencia: "Estable" },
+  { nombre: "Dark", precio: 800000, valor: "450M", demanda: "1/10", tendencia: "Baja" },
+  { nombre: "Light", precio: 750000, valor: "400M", demanda: "1/10", tendencia: "Sube" },
+  { nombre: "Flame", precio: 700000, valor: "380M", demanda: "1/10", tendencia: "Estable" },
+  { nombre: "Falcon", precio: 650000, valor: "350M", demanda: "1/10", tendencia: "Baja" },
+  { nombre: "Spike", precio: 600000, valor: "320M", demanda: "1/10", tendencia: "Estable" },
+  { nombre: "Spring", precio: 550000, valor: "300M", demanda: "1/10", tendencia: "Sube" },
+  { nombre: "Bomb", precio: 500000, valor: "280M", demanda: "1/10", tendencia: "Baja" },
+  { nombre: "Smoke", precio: 450000, valor: "250M", demanda: "1/10", tendencia: "Estable" },
+  { nombre: "Chop", precio: 400000, valor: "220M", demanda: "1/10", tendencia: "Baja" }
+];
+
+// ==== RENDER: pinta la tabla del catálogo ====
+const cuerpoTabla = document.getElementById("cuerpo-tabla");
+
+function pintarTabla(lista) {
+  cuerpoTabla.innerHTML = "";
+  lista.forEach(f => {
+ const fila = document.createElement("tr");
+ fila.innerHTML = `
+ <td>${f.nombre}</td>
+ <td>${f.precio.toLocaleString("es-CO")}</td>
+ <td>${f.valor}</td>
+ <td>${f.demanda}</td>
+ <td>${f.tendencia}</td>
+ `;
+ cuerpoTabla.appendChild(fila);
+  });
+}
+
+pintarTabla(catalogo);
+
+// ==== BUSCADOR ====
+const buscador = document.getElementById("buscador");
+buscador.addEventListener("input", () => {
+  const texto = buscador.value.toLowerCase();
+  const filtradas = catalogo.filter(f => f.nombre.toLowerCase().includes(texto));
+  pintarTabla(filtradas);
+});
