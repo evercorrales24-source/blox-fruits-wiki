@@ -3,130 +3,120 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Wiki Blox Fruits, Stock & Calculadora de Trades</title>
+<title>Blox Fruits Wiki, Stock & Trades</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Arial,sans-serif;}
-body{background-color:#080b12;color:#f0f6fc;padding:16px;}
+body{background:#080b12;color:#f0f6fc;padding:14px;}
 .oculto{display:none!important;}
-.encabezado{max-width:1100px;margin:0 auto 20px auto;text-align:center;}
-.encabezado h1{font-size:1.85rem;color:#38bdf8;text-shadow:0 0 12px rgba(56,189,248,0.5);margin-bottom:6px;}
-.fecha{color:#94a3b8;font-size:0.95rem;margin-bottom:4px;}
-.estado-api{color:#fbbf24;font-size:0.85rem;margin-bottom:14px;font-weight:bold;}
-.nav-tabs{display:flex;justify-content:center;gap:10px;margin-bottom:16px;flex-wrap:wrap;}
-.tab-btn{padding:11px 20px;border-radius:12px;border:2px solid #334155;background-color:#0f172a;color:#94a3b8;font-weight:bold;font-size:0.95rem;cursor:pointer;}
-.tab-btn.activa{border-color:#38bdf8;background-color:#1e293b;color:#38bdf8;box-shadow:0 0 12px rgba(56,189,248,0.3);}
-.barra-admin{background-color:#059669;color:#fff;padding:8px 16px;border-radius:10px;display:inline-flex;align-items:center;gap:12px;margin-bottom:14px;font-weight:bold;font-size:0.85rem;}
-.barra-admin button{background-color:#064e3b;color:#fff;border:none;padding:4px 10px;border-radius:6px;cursor:pointer;font-weight:bold;}
-.doble-panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-bottom:16px;}
-.panel-stock{border-radius:16px;padding:16px;}
-.normal-panel{background:linear-gradient(145deg,#111827,#271a0c);border:2px solid #f59e0b;box-shadow:0 0 18px rgba(245,158,11,0.2);}
-.mirage-panel{background:linear-gradient(145deg,#111827,#0f293a);border:2px solid #06b6d4;box-shadow:0 0 18px rgba(6,182,212,0.25);}
-.stock-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,0.12);}
-.normal-panel .stock-header h2{color:#fbbf24;font-size:1.1rem;}
-.mirage-panel .stock-header h2{color:#22d3ee;font-size:1.1rem;}
-.reloj-box{background-color:#0f172a;padding:5px 10px;border-radius:8px;border:1px solid #f59e0b;font-size:0.85rem;}
-.mirage-reloj{border-color:#06b6d4;}
-.reloj-box strong{color:#34d399;font-size:0.95rem;margin-left:5px;}
-.grid-stock{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;}
-.mini-stock-card{background-color:rgba(245,158,11,0.15);border:1px solid #fbbf24;border-radius:8px;padding:6px 10px;display:flex;flex-direction:column;align-items:center;}
-.mirage-card{background-color:rgba(6,182,212,0.15);border-color:#22d3ee;}
-.mini-stock-card strong{color:#fff;font-size:0.88rem;}
-.mini-stock-card span{color:#34d399;font-size:0.75rem;font-weight:bold;}
-.controles{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
-#buscador{flex:1;min-width:220px;max-width:420px;padding:12px 16px;border-radius:10px;border:1px solid #334155;background-color:#0f172a;color:#fff;font-size:1rem;}
-#btn-solo-stock,#btn-sync{padding:12px 16px;border-radius:10px;border:1px solid #f59e0b;background-color:#1e293b;color:#fbbf24;font-weight:bold;cursor:pointer;}
-#btn-sync{border-color:#38bdf8;color:#38bdf8;}
-#btn-solo-stock.filtro-prendido{background-color:#f59e0b;color:#080b12;}
-.contenedor-tableros{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:22px;}
-.tablero{border-radius:16px;padding:16px;background-color:#0f172a;}
-.tablero-titulo{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,0.1);}
-.tablero-titulo h2{font-size:1.2rem;}
-.tablero-titulo span{font-size:0.78rem;padding:4px 10px;border-radius:20px;font-weight:bold;}
-.mitica{border:2px solid #ef4444;box-shadow:0 0 15px rgba(239,68,68,0.2);}
-.mitica .tablero-titulo h2{color:#f87171;}
-.mitica .tablero-titulo span{background:rgba(239,68,68,0.2);color:#fca5a5;}
-.legendaria{border:2px solid #ec4899;box-shadow:0 0 15px rgba(236,72,153,0.2);}
-.legendaria .tablero-titulo h2{color:#f472b6;}
-.legendaria .tablero-titulo span{background:rgba(236,72,153,0.2);color:#f9a8d4;}
-.rara{border:2px solid #a855f7;box-shadow:0 0 15px rgba(168,85,247,0.2);}
-.rara .tablero-titulo h2{color:#c084fc;}
-.rara .tablero-titulo span{background:rgba(168,85,247,0.2);color:#d8b4fe;}
-.pococomun{border:2px solid #3b82f6;box-shadow:0 0 15px rgba(59,130,246,0.2);}
-.pococomun .tablero-titulo h2{color:#60a5fa;}
-.pococomun .tablero-titulo span{background:rgba(59,130,246,0.2);color:#93c5fd;}
-.comun{border:2px solid #64748b;}
-.comun .tablero-titulo h2{color:#94a3b8;}
-.comun .tablero-titulo span{background:rgba(100,116,139,0.2);color:#cbd5e1;}
-.grid-frutas{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;}
-.fruta-card{background-color:#1e293b;border:1px solid #334155;border-radius:12px;padding:13px;}
-.fruta-card.en-stock-brillo{border-color:#fbbf24;box-shadow:0 0 10px rgba(251,191,36,0.25);}
-.fruta-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
-.fruta-top h3{color:#fff;font-size:1.05rem;}
-.tipo{font-size:0.72rem;background-color:#0f172a;color:#38bdf8;padding:3px 7px;border-radius:6px;}
-.precio{color:#34d399;font-weight:bold;font-size:0.85rem;margin-bottom:3px;}
-.valor-trade{color:#fbbf24;font-weight:bold;font-size:0.85rem;margin-bottom:8px;}
-.estado-publico{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px;}
-.tag-st{font-size:0.72rem;padding:3px 7px;border-radius:6px;font-weight:bold;}
-.tag-norm{background-color:#d97706;color:#fff;}
-.tag-mir{background-color:#0891b2;color:#fff;}
-.tag-off{background-color:#0f172a;color:#64748b;}
-.botones-admin{display:flex;gap:5px;margin-top:8px;padding-top:8px;border-top:1px dashed #334155;flex-wrap:wrap;}
-.btn-st{flex:1;padding:6px 4px;border-radius:7px;border:1px solid #475569;background-color:#0f172a;color:#cbd5e1;font-size:0.74rem;font-weight:bold;cursor:pointer;}
-.btn-st.activo-norm{background-color:#d97706;border-color:#fbbf24;color:#fff;}
-.btn-st.activo-mir{background-color:#0891b2;border-color:#22d3ee;color:#fff;}
-.btn-val{border-color:#a855f7;color:#d8b4fe;}
-.trade-box{max-width:1100px;margin:0 auto;background-color:#0f172a;border:2px solid #a855f7;border-radius:16px;padding:18px;box-shadow:0 0 18px rgba(168,85,247,0.2);}
-.trade-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:16px;}
-.lado-trade{background-color:#1e293b;border:1px solid #334155;border-radius:12px;padding:14px;}
-.lado-trade h3{margin-bottom:10px;font-size:1.1rem;}
-.tu-lado h3{color:#38bdf8;}
-.su-lado h3{color:#f472b6;}
-.slots-trade{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;}
-.slot-item{background-color:#0f172a;border:1px dashed #475569;border-radius:8px;padding:10px;text-align:center;min-height:58px;display:flex;flex-direction:column;justify-content:center;align-items:center;cursor:pointer;}
-.slot-lleno{border-style:solid;border-color:#fbbf24;}
-.slot-lleno strong{color:#fff;font-size:0.9rem;}
-.slot-lleno span{color:#fbbf24;font-size:0.75rem;}
-.resumen-lado{font-size:0.88rem;color:#cbd5e1;line-height:1.5;}
-.resultado-veredicto{text-align:center;padding:14px;border-radius:12px;background-color:#1e293b;border:1px solid #475569;margin-bottom:16px;}
-.veredicto-badge{font-size:1.3rem;font-weight:bold;margin-bottom:4px;}
-.selector-trade{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:14px;}
-.selector-trade select,.selector-trade button{padding:10px 14px;border-radius:8px;border:1px solid #475569;background-color:#1e293b;color:#fff;font-weight:bold;cursor:pointer;}
-.btn-add-tu{border-color:#38bdf8!important;color:#38bdf8!important;}
-.btn-add-su{border-color:#f472b6!important;color:#f472b6!important;}
-.pie-pagina{text-align:center;margin-top:30px;padding:20px;color:#64748b;font-size:0.85rem;}
-.btn-admin-login{margin-top:10px;background-color:#1e293b;border:1px solid #38bdf8;color:#38bdf8;padding:8px 16px;border-radius:8px;cursor:pointer;font-size:0.85rem;font-weight:bold;}
+.top{max-width:1050px;margin:0 auto 18px;text-align:center;}
+h1{font-size:1.75rem;color:#38bdf8;text-shadow:0 0 10px rgba(56,189,248,.4);margin-bottom:5px;}
+.fecha{color:#94a3b8;font-size:.9rem;margin-bottom:4px;}
+.api-msg{color:#fbbf24;font-size:.82rem;margin-bottom:12px;font-weight:bold;}
+.tabs{display:flex;justify-content:center;gap:8px;margin-bottom:14px;flex-wrap:wrap;}
+.tab{padding:10px 18px;border-radius:10px;border:2px solid #334155;background:#0f172a;color:#94a3b8;font-weight:bold;cursor:pointer;}
+.tab.on{border-color:#38bdf8;background:#1e293b;color:#38bdf8;}
+.admin-bar{background:#059669;color:#fff;padding:7px 14px;border-radius:8px;display:inline-flex;align-items:center;gap:10px;margin-bottom:12px;font-weight:bold;font-size:.85rem;}
+.admin-bar button{background:#064e3b;color:#fff;border:none;padding:4px 8px;border-radius:5px;cursor:pointer;}
+.stock-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;margin-bottom:14px;}
+.panel{border-radius:14px;padding:14px;background:#111827;}
+.p-norm{border:2px solid #f59e0b;}
+.p-mir{border:2px solid #06b6d4;}
+.p-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.1);}
+.p-norm h2{color:#fbbf24;font-size:1.05rem;}
+.p-mir h2{color:#22d3ee;font-size:1.05rem;}
+.reloj{background:#0f172a;padding:4px 9px;border-radius:7px;border:1px solid #f59e0b;font-size:.82rem;}
+.p-mir .reloj{border-color:#06b6d4;}
+.reloj strong{color:#34d399;margin-left:4px;}
+.mini-list{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;}
+.mini{background:rgba(245,158,11,.15);border:1px solid #fbbf24;border-radius:8px;padding:5px 9px;text-align:center;}
+.p-mir .mini{background:rgba(6,182,212,.15);border-color:#22d3ee;}
+.mini strong{display:block;font-size:.85rem;color:#fff;}
+.mini span{font-size:.74rem;color:#34d399;font-weight:bold;}
+.filtros{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
+#buscador{flex:1;min-width:210px;max-width:400px;padding:11px 14px;border-radius:9px;border:1px solid #334155;background:#0f172a;color:#fff;}
+.btn-f{padding:11px 14px;border-radius:9px;border:1px solid #f59e0b;background:#1e293b;color:#fbbf24;font-weight:bold;cursor:pointer;}
+.btn-f.on{background:#f59e0b;color:#080b12;}
+#btn-api{border-color:#38bdf8;color:#38bdf8;}
+.wrap{max-width:1050px;margin:0 auto;display:flex;flex-direction:column;gap:18px;}
+.tab-cat{border-radius:14px;padding:14px;background:#0f172a;}
+.cat-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.1);}
+.cat-head h2{font-size:1.15rem;}
+.cat-head span{font-size:.75rem;padding:3px 9px;border-radius:15px;font-weight:bold;}
+.mitica{border:2px solid #ef4444;}.mitica h2{color:#f87171;}.mitica .cat-head span{background:rgba(239,68,68,.2);color:#fca5a5;}
+.legendaria{border:2px solid #ec4899;}.legendaria h2{color:#f472b6;}.legendaria .cat-head span{background:rgba(236,72,153,.2);color:#f9a8d4;}
+.rara{border:2px solid #a855f7;}.rara h2{color:#c084fc;}.rara .cat-head span{background:rgba(168,85,247,.2);color:#d8b4fe;}
+.pococomun{border:2px solid #3b82f6;}.pococomun h2{color:#60a5fa;}.pococomun .cat-head span{background:rgba(59,130,246,.2);color:#93c5fd;}
+.comun{border:2px solid #64748b;}.comun h2{color:#94a3b8;}.comun .cat-head span{background:rgba(100,116,139,.2);color:#cbd5e1;}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;}
+.card{background:#1e293b;border:1px solid #334155;border-radius:10px;padding:11px;}
+.card.glow{border-color:#fbbf24;}
+.c-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;}
+.c-top h3{font-size:1rem;color:#fff;}
+.c-top span{font-size:.7rem;background:#0f172a;color:#38bdf8;padding:2px 6px;border-radius:5px;}
+.p-beli{color:#34d399;font-size:.82rem;font-weight:bold;margin-bottom:2px;}
+.p-trade{color:#fbbf24;font-size:.82rem;font-weight:bold;margin-bottom:7px;}
+.tags{display:flex;gap:4px;flex-wrap:wrap;}
+.tag{font-size:.7rem;padding:2px 6px;border-radius:5px;font-weight:bold;}
+.t-n{background:#d97706;color:#fff;}.t-m{background:#0891b2;color:#fff;}.t-o{background:#0f172a;color:#64748b;}
+.adm-btns{display:flex;gap:4px;margin-top:7px;padding-top:7px;border-top:1px dashed #334155;}
+.adm-btns button{flex:1;padding:5px 2px;border-radius:6px;border:1px solid #475569;background:#0f172a;color:#cbd5e1;font-size:.72rem;font-weight:bold;cursor:pointer;}
+.adm-btns .on-n{background:#d97706;color:#fff;}.adm-btns .on-m{background:#0891b2;color:#fff;}
+.trade-wrap{max-width:1050px;margin:0 auto;background:#0f172a;border:2px solid #a855f7;border-radius:14px;padding:16px;}
+.t-sel{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:14px;}
+.t-sel select,.t-sel button{padding:9px 12px;border-radius:8px;border:1px solid #475569;background:#1e293b;color:#fff;font-weight:bold;cursor:pointer;}
+.t-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin-bottom:14px;}
+.t-col{background:#1e293b;border:1px solid #334155;border-radius:10px;padding:12px;}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:9px 0;}
+.slot{background:#0f172a;border:1px dashed #475569;border-radius:7px;padding:8px;text-align:center;min-height:52px;display:flex;flex-direction:column;justify-content:center;cursor:pointer;font-size:.8rem;color:#64748b;}
+.slot.fill{border-style:solid;border-color:#fbbf24;color:#fff;}
+.slot.fill span{color:#fbbf24;font-size:.72rem;}
+.veredicto{text-align:center;padding:12px;border-radius:10px;background:#1e293b;border:1px solid #475569;}
+footer{text-align:center;margin-top:24px;padding:14px;color:#64748b;font-size:.82rem;}
+footer button{margin-top:8px;background:#1e293b;border:1px solid #38bdf8;color:#38bdf8;padding:7px 14px;border-radius:8px;cursor:pointer;font-weight:bold;}
 </style>
 </head>
 <body>
-<header class="encabezado">
+<header class="top">
 <h1>🏴‍☠️ BLOX FRUITS WIKI, STOCK & TRADES</h1>
-<p id="fecha-actual" class="fecha">Cargando fecha...</p>
-<p id="estado-api" class="estado-api">🔄 Conectando con el stock en vivo...</p>
-<div id="barra-admin" class="barra-admin oculto"><span>👑 MODO ADMIN ACTIVO</span><button onclick="cerrarAdmin()">Cerrar</button></div>
-<nav class="nav-tabs">
-<button id="tab-wiki" class="tab-btn activa" onclick="cambiarVista('wiki')">🔥 Stock & Wiki (42)</button>
-<button id="tab-trade" class="tab-btn" onclick="cambiarVista('trade')">⚖️ Calculadora de Trades</button>
-</nav>
+<p id="fecha" class="fecha">Cargando...</p>
+<p id="api-status" class="api-msg">🔄 Sincronizando APIs de Stock y Trades...</p>
+<div id="admin-bar" class="admin-bar oculto"><span>👑 MODO ADMIN</span><button onclick="logoutAdmin()">Salir</button></div>
+<div class="tabs">
+<button id="b-wiki" class="tab on" onclick="verTab('wiki')">🔥 Stock & Wiki (42)</button>
+<button id="b-trade" class="tab" onclick="verTab('trade')">⚖️ Calculadora Trades</button>
+</div>
 </header>
-<div id="vista-wiki">
-<section class="encabezado" style="margin-bottom:18px;">
-<div class="doble-panel">
-<section class="panel-stock normal-panel">
-<div class="stock-header"><h2>🔥 STOCK NORMAL (4H)</h2><div class="reloj-box"><span>Cambio en:</span><strong id="reloj-normal">03:59:59</strong></div></div>
-<div id="lista-stock-normal" class="grid-stock"></div>
-</section>
-<section class="panel-stock mirage-panel">
-<div class="stock-header"><h2>🏝️ ADVANCED / MIRAGE (2H)</h2><div class="reloj-box mirage-reloj"><span>Cambio en:</span><strong id="reloj-mirage">01:59:59</strong></div></div>
-<div id="lista-stock-mirage" class="grid-stock"></div>
-</section>
+<div id="v-wiki">
+<section class="top">
+<div class="stock-grid">
+<div class="panel p-norm"><div class="p-head"><h2>🔥 STOCK NORMAL (4H)</h2><div class="reloj">Cambio:<strong id="r-norm">03:59:59</strong></div></div><div id="st-norm" class="mini-list"></div></div>
+<div class="panel p-mir"><div class="p-head"><h2>🏝️ MIRAGE DEALER (2H)</h2><div class="reloj">Cambio:<strong id="r-mir">01:59:59</strong></div></div><div id="st-mir" class="mini-list"></div></div>
 </div>
-<div class="controles">
-<input type="text" id="buscador" placeholder="🔍 Buscar fruta por nombre..." onkeyup="filtrarFrutas()">
-<button id="btn-solo-stock" onclick="alternarSoloStock()">🔥 Ver solo en Stock: OFF</button>
-<button id="btn-sync" onclick="sincronizarStockReal()">🔄 Actualizar Stock</button>
+<div class="filtros">
+<input type="text" id="buscador" placeholder="🔍 Buscar fruta..." onkeyup="filtrar()">
+<button id="b-solo" class="btn-f" onclick="toggleSolo()">🔥 Solo Stock: OFF</button>
+<button id="btn-api" class="btn-f" onclick="syncAPIs()">🔄 Sync API</button>
 </div>
 </section>
-<main id="contenedor-tableros" class="contenedor-tableros"></main>
+<main id="tableros" class="wrap"></main>
 </div>
-<div id="vista-trade" class="oculto">
-<section class="trade-box">
+<div id="v-trade" class="oculto">
+<section class="trade-wrap">
+<h2 style="text-align:center;color:#c084fc;margin-bottom:12px;">⚖️ CALCULADORA DE TRADEOS EN VIVO</h2>
+<div class="t-sel">
+<select id="sel-fruta"></select>
+<button style="border-color:#38bdf8;color:#38bdf8;" onclick="addTrade('tu')">➕ Tú</button>
+<button style="border-color:#f472b6;color:#f472b6;" onclick="addTrade('su')">➕ Ellos</button>
+<button onclick="clearTrade()">🗑️ Limpiar</button>
+</div>
+<div class="t-cols">
+<div class="t-col"><h3 style="color:#38bdf8;">🔵 TU OFERTA (4)</h3><div id="sl-tu" class="slots"></div><div id="res-tu" style="font-size:.85rem;"></div></div>
+<div class="t-col"><h3 style="color:#f472b6;">🟣 SU OFERTA (4)</h3><div id="sl-su" class="slots"></div><div id="res-su" style="font-size:.85rem;"></div></div>
+</div>
+<div class="veredicto"><div id="v-tit" style="font-size:1.2rem;font-weight:bold;color:#94a3b8;">Elige frutas arriba</div><p id="v-sub" style="font-size:.82rem;color:#94a3b8;margin-top:4px;">Calcula Win/Fair/Lose y la regla del 40%</p></div>
+</section>
+</div>
+<footer><p>Wiki Blox Fruits • Stock & Trades API</p><button onclick="loginAdmin()">🔒 Modo Admin</button></footer>
+<script src="script.js?v=20"></script>
+</body>
+</html>
