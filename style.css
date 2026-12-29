@@ -36,12 +36,12 @@ body{background-color:#080b12;color:#f0f6fc;padding:16px;}
 .legendaria{border:2px solid #ec4899;box-shadow:0 0 15px rgba(236,72,153,0.2);}
 .legendaria .tablero-titulo h2{color:#f472b6;}
 .legendaria .tablero-titulo span{background:rgba(236,72,153,0.2);color:#f9a8d4;}
-.epica{border:2px solid #a855f7;box-shadow:0 0 15px rgba(168,85,247,0.2);}
-.epica .tablero-titulo h2{color:#c084fc;}
-.epica .tablero-titulo span{background:rgba(168,85,247,0.2);color:#d8b4fe;}
-.rara{border:2px solid #3b82f6;box-shadow:0 0 15px rgba(59,130,246,0.2);}
-.rara .tablero-titulo h2{color:#60a5fa;}
-.rara .tablero-titulo span{background:rgba(59,130,246,0.2);color:#93c5fd;}
+.rara{border:2px solid #a855f7;box-shadow:0 0 15px rgba(168,85,247,0.2);}
+.rara .tablero-titulo h2{color:#c084fc;}
+.rara .tablero-titulo span{background:rgba(168,85,247,0.2);color:#d8b4fe;}
+.pococomun{border:2px solid #3b82f6;box-shadow:0 0 15px rgba(59,130,246,0.2);}
+.pococomun .tablero-titulo h2{color:#60a5fa;}
+.pococomun .tablero-titulo span{background:rgba(59,130,246,0.2);color:#93c5fd;}
 .comun{border:2px solid #64748b;}
 .comun .tablero-titulo h2{color:#94a3b8;}
 .comun .tablero-titulo span{background:rgba(100,116,139,0.2);color:#cbd5e1;}
@@ -61,5 +61,5 @@ body{background-color:#080b12;color:#f0f6fc;padding:16px;}
 .btn-st{flex:1;padding:7px 4px;border-radius:7px;border:1px solid #475569;background-color:#0f172a;color:#cbd5e1;font-size:0.78rem;font-weight:bold;cursor:pointer;}
 .btn-st.activo-norm{background-color:#d97706;border-color:#fbbf24;color:#fff;}
 .btn-st.activo-mir{background-color:#0891b2;border-color:#22d3ee;color:#fff;}
-.pie-pagina{text-align:center;margin-top:30px;padding:16px;color:#64748b;font-size:0.82rem;}
-.btn-admin-login{margin-top:8px;background:transparent;border:1px solid #1e293b;color:#475569;padding:5px 12px;border-radius:8px;cursor:pointer;font-size:0.75rem;}
+.pie-pagina{text-align:center;margin-top:30px;padding:20px;color:#64748b;font-size:0.85rem;}
+.btn-admin-login{margin-top:10px;background-color:#1e293b;border:1px solid #38bdf8;color:#38bdf8;padding:8px 16px;border-radius:8px;cursor:pointer;font-size:0.85rem;font-weight:bold;}
