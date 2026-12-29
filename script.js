@@ -32,7 +32,7 @@ const catalogo = [
   { nombre: "Bomb", precio: 500000, valor: "280M", demanda: "1/10", tendencia: "Baja" },
   { nombre: "Smoke", precio: 450000, valor: "250M", demanda: "1/10", tendencia: "Estable" },
   { nombre: "Chop", precio: 400000, valor: "220M", demanda: "1/10", tendencia: "Baja" }
-];
+];const enStock = ["Dragon", "Leopard", "Kitsune", "Dough", "Portal"];
 
 const cuerpoTabla = document.getElementById("cuerpo-tabla");
 
