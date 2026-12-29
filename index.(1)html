@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo de Frutas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+ <h1>Catálogo de Frutas</h1>
+ <p class="sub">Stock actualizado en tiempo real</p>
+  </header>
+
+  <main class="contenedor">
+ <div class="buscador">
+ <input id="buscar" type="search" placeholder="Buscar fruta..." autocomplete="off">
+ </div>
+ <div id="tabla" class="grid"></div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
