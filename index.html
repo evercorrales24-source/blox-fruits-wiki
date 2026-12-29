@@ -3,24 +3,33 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Wiki Blox Fruits & Stock</title>
+<title>Wiki Blox Fruits & Stock Oficial</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="encabezado">
 <h1>🏴‍☠️ BLOX FRUITS WIKI & STOCK</h1>
 <p id="fecha-actual" class="fecha">Cargando fecha...</p>
-<section class="panel-stock">
+<div id="barra-admin" class="barra-admin oculto">
+<span>👑 MODO ADMIN ACTIVO</span>
+<button onclick="cerrarAdmin()">Cerrar Admin</button>
+</div>
+<div class="doble-panel">
+<section class="panel-stock normal-panel">
 <div class="stock-header">
-<h2>🔥 FRUTAS EN STOCK AHORA</h2>
-<div class="reloj-box">
-<span>Próximo cambio en:</span>
-<strong id="temporizador">03:59:59</strong>
+<h2>🔥 STOCK NORMAL (4H)</h2>
+<div class="reloj-box"><span>Cambio en:</span><strong id="reloj-normal">03:59:59</strong></div>
 </div>
-</div>
-<div id="lista-stock-activo" class="grid-stock"></div>
-<p class="nota-stock">💡 Toca el botón <strong>"En Stock"</strong> dentro de cualquier fruta abajo para subirla o quitarla de este tablero.</p>
+<div id="lista-stock-normal" class="grid-stock"></div>
 </section>
+<section class="panel-stock mirage-panel">
+<div class="stock-header">
+<h2>🏝️ ADVANCED / MIRAGE (2H)</h2>
+<div class="reloj-box mirage-reloj"><span>Cambio en:</span><strong id="reloj-mirage">01:59:59</strong></div>
+</div>
+<div id="lista-stock-mirage" class="grid-stock"></div>
+</section>
+</div>
 <div class="controles">
 <input type="text" id="buscador" placeholder="🔍 Buscar fruta por nombre..." onkeyup="filtrarFrutas()">
 <button id="btn-solo-stock" onclick="alternarSoloStock()">🔥 Ver solo en Stock: OFF</button>
@@ -28,124 +37,26 @@
 </header>
 <main class="contenedor-tableros">
 <section class="tablero mitica">
-<div class="tablero-titulo">
-<h2>👑 FRUTAS MÍTICAS</h2>
-<span>Máxima Rareza</span>
-</div>
+<div class="tablero-titulo"><h2>👑 FRUTAS MÍTICAS (13)</h2><span>Máxima Rareza</span></div>
 <div class="grid-frutas">
-<div class="fruta-card" data-nombre="Kitsune" data-stock="true" data-precio="$8,000,000">
-<div class="fruta-top"><h3>Kitsune</h3><span class="tipo">Bestia</span></div>
-<p class="precio">💰 $8,000,000 | 4,000 R$</p>
-<p class="tiempo-stock">⏱️ Ciclo Stock: 4h</p>
-<button class="btn-toggle-stock activo" onclick="cambiarStock(this)">✅ En Stock</button>
-</div>
-<div class="fruta-card" data-nombre="Dragon" data-stock="false" data-precio="$15,000,000">
-<div class="fruta-top"><h3>Dragon</h3><span class="tipo">Bestia</span></div>
-<p class="precio">💰 $15,000,000 | 5,000 R$</p>
-<p class="tiempo-stock">⏱️ Ciclo Stock: 4h</p>
-<button class="btn-toggle-stock" onclick="cambiarStock(this)">➕ Poner en Stock</button>
-</div>
-<div class="fruta-card" data-nombre="Leopard" data-stock="false" data-precio="$5,000,000">
-<div class="fruta-top"><h3>Leopard</h3><span class="tipo">Bestia</span></div>
-<p class="precio">💰 $5,000,000 | 3,000 R$</p>
-<p class="tiempo-stock">⏱️ Ciclo Stock: 4h</p>
-<button class="btn-toggle-stock" onclick="cambiarStock(this)">➕ Poner en Stock</button>
-</div>
-<div class="fruta-card" data-nombre="Dough Masa" data-stock="false" data-precio="$2,800,000">
-<div class="fruta-top"><h3>Dough (Masa)</h3><span class="tipo">Natural</span></div>
-<p class="precio">💰 $2,800,000 | 2,400 R$</p>
-<p class="tiempo-stock">⏱️ Ciclo Stock: 4h</p>
-<button class="btn-toggle-stock" onclick="cambiarStock(this)">➕ Poner en Stock</button>
-</div>
+<div class="fruta-card" data-nombre="Dragon" data-normal="false" data-mirage="false" data-precio="$15,000,000"><div class="fruta-top"><h3>Dragon</h3><span class="tipo">Bestia</span></div><p class="precio">💰 $15,000,000 | 5,000 R$</p><div class="estado-publico"></div><div class="botones-admin oculto"><button class="btn-st btn-norm" onclick="toggleTienda(this,'normal')">➕ Normal</button><button class="btn-st btn-mir" onclick="toggleTienda(this,'mirage')">🏝️ Mirage</button></div></div>
+<div class="fruta-card" data-nombre="Kitsune" data-normal="false" data-mirage="false" data-precio="$8,000,000"><div class="fruta-top"><h3>Kitsune</h3><span class="tipo">Bestia</span></div><p class="precio">💰 $8,000,000 | 4,000 R$</p><div class="estado-publico"></div><div class="botones-admin oculto"><button class="btn-st btn-norm" onclick="toggleTienda(this,'normal')">➕ Normal</button><button class="btn-st btn-mir" onclick="toggleTienda(this,'mirage')">🏝️ Mirage</button></div></div>
+<div class="fruta-card" data-nombre="Yeti" data-normal="false" data-mirage="false" data-precio="$5,000,000"><div class="fruta-top"><h3>Yeti</h3><span class="tipo">Bestia</span></div><p class="precio">💰 $5,000,000 | 3,000 R$</p><div class="estado-publico"></div><div class="botones-admin oculto"><button class="btn-st btn-norm" onclick="toggleTienda(this,'normal')">➕ Normal</button><button class="btn-st btn-mir" onclick="toggleTienda(this,'mirage')">🏝️ Mirage</button></div></div>
+<div class="fruta-card" data-nombre="Leopard" data-normal="false" data-mirage="false" data-precio="$5,000,000"><div class="fruta-top"><h3>Leopard</h3><span class="tipo">Bestia</span></div><p class="precio">💰 $5,000,000 | 3,000 R$</p><div class="estado-publico"></div><div class="botones-admin oculto"><button class="btn-st btn-norm" onclick="toggleTienda(this,'normal')">➕ Normal</button><button class="btn-st btn-mir" onclick="toggleTienda(this,'mirage')">🏝️ Mirage</button></div></div>
+<div class="fruta-card" data-nombre="Spirit" data-normal="false" data-mirage="false" data-precio="$3,400,000"><div class="fruta-top"><h3>Spirit</h3><span class="tipo">Natural</span></div><p class="precio">💰 $3,400,000 | 2,550 R$</p><div class="estado-publico"></div><div class="botones-admin oculto"><button class="btn-st btn-norm" onclick="toggleTienda(this,'normal')">➕ Normal</button><button class="btn-st btn-mir" onclick="toggleTienda(this,'mirage')">🏝️ Mirage</button></div></div>
+<div class="fruta-card" data-nombre="Gas" data-normal="false" data-mirage="false" data-precio="$3,200,000"><div class="fruta-top"><h3>Gas</h3><span class="tipo">Elemental</span></div><p class="precio">💰 $3,200,000 | 2,500 R$</p><div class="estado-publico"></div><div class="botones-admin oculto"><button class="btn-st btn-norm" onclick="toggleTienda(this,'normal')">➕ Normal</button><button class="btn-st btn-mir" onclick="toggleTienda(this,'mirage')">🏝️ Mirage</button></div></div>
+<div class="fruta-card" data-nombre="Control" data-normal="false" data-mirage="false" data-precio="$3,200,000"><div class="fruta-top"><h3>Control</h3><span class="tipo">Natural</span></div><p class="precio">💰 $3,200,000 | 2,500 R$</p><div class="estado-publico"></div><div class="botones-admin oculto"><button class="btn-st btn-norm" onclick="toggleTienda(this,'normal')">➕ Normal</button><button class="btn-st btn-mir" onclick="toggleTienda(this,'mirage')">🏝️ Mirage</button></div></div>
+<div class="fruta-card" data-nombre="Venom" data-normal="false" data-mirage="false" data-precio="$3,000,000"><div class="fruta-top"><h3>Venom</h3><span class="tipo">Natural</span></div><p class="precio">💰 $3,000,000 | 2,450 R$</p><div class="estado-publico"></div><div class="botones-admin oculto"><button class="btn-st btn-norm" onclick="toggleTienda(this,'normal')">➕ Normal</button><button class="btn-st btn-mir" onclick="toggleTienda(this,'mirage')">🏝️ Mirage</button></div></div>
+<div class="fruta-card" data-nombre="Shadow" data-normal="false" data-mirage="false" data-precio="$2,900,000"><div class="fruta-top"><h3>Shadow</h3><span class="tipo">Natural</span></div><p class="precio">💰 $2,900,000 | 2,425 R$</p><div class="estado-publico"></div><div class="botones-admin oculto"><button class="btn-st btn-norm" onclick="toggleTienda(this,'normal')">➕ Normal</button><button class="btn-st btn-mir" onclick="toggleTienda(this,'mirage')">🏝️ Mirage</button></div></div>
+<div class="fruta-card" data-nombre="Dough Masa" data-normal="false" data-mirage="false" data-precio="$2,800,000"><div class="fruta-top"><h3>Dough (Masa)</h3><span class="tipo">Natural</span></div><p class="precio">💰 $2,800,000 | 2,400 R$</p><div class="estado-publico"></div><div class="botones-admin oculto"><button class="btn-st btn-norm" onclick="toggleTienda(this,'normal')">➕ Normal</button><button class="btn-st btn-mir" onclick="toggleTienda(this,'mirage')">🏝️ Mirage</button></div></div>
+<div class="fruta-card" data-nombre="T-Rex" data-normal="false" data-mirage="false" data-precio="$2,700,000"><div class="fruta-top"><h3>T-Rex</h3><span class="tipo">Bestia</span></div><p class="precio">💰 $2,700,000 | 2,350 R$</p><div class="estado-publico"></div><div class="botones-admin oculto"><button class="btn-st btn-norm" onclick="toggleTienda(this,'normal')">➕ Normal</button><button class="btn-st btn-mir" onclick="toggleTienda(this,'mirage')">🏝️ Mirage</button></div></div>
+<div class="fruta-card" data-nombre="Mammoth Mamut" data-normal="false" data-mirage="false" data-precio="$2,700,000"><div class="fruta-top"><h3>Mammoth</h3><span class="tipo">Bestia</span></div><p class="precio">💰 $2,700,000 | 2,350 R$</p><div class="estado-publico"></div><div class="botones-admin oculto"><button class="btn-st btn-norm" onclick="toggleTienda(this,'normal')">➕ Normal</button><button class="btn-st btn-mir" onclick="toggleTienda(this,'mirage')">🏝️ Mirage</button></div></div>
+<div class="fruta-card" data-nombre="Gravity Gravedad" data-normal="false" data-mirage="false" data-precio="$2,500,000"><div class="fruta-top"><h3>Gravity</h3><span class="tipo">Natural</span></div><p class="precio">💰 $2,500,000 | 2,300 R$</p><div class="estado-publico"></div><div class="botones-admin oculto"><button class="btn-st btn-norm" onclick="toggleTienda(this,'normal')">➕ Normal</button><button class="btn-st btn-mir" onclick="toggleTienda(this,'mirage')">🏝️ Mirage</button></div></div>
 </div>
 </section>
 <section class="tablero legendaria">
-<div class="tablero-titulo">
-<h2>⚡ FRUTAS LEGENDARIAS</h2>
-<span>Alto Poder</span>
-</div>
+<div class="tablero-titulo"><h2>⚡ FRUTAS LEGENDARIAS (11)</h2><span>Alto Poder</span></div>
 <div class="grid-frutas">
-<div class="fruta-card" data-nombre="Buddha Buda" data-stock="true" data-precio="$1,200,000">
-<div class="fruta-top"><h3>Buddha (Buda)</h3><span class="tipo">Bestia</span></div>
-<p class="precio">💰 $1,200,000 | 1,650 R$</p>
-<p class="tiempo-stock">⏱️ Ciclo Stock: 4h</p>
-<button class="btn-toggle-stock activo" onclick="cambiarStock(this)">✅ En Stock</button>
-</div>
-<div class="fruta-card" data-nombre="Portal" data-stock="false" data-precio="$1,900,000">
-<div class="fruta-top"><h3>Portal</h3><span class="tipo">Natural</span></div>
-<p class="precio">💰 $1,900,000 | 2,000 R$</p>
-<p class="tiempo-stock">⏱️ Ciclo Stock: 4h</p>
-<button class="btn-toggle-stock" onclick="cambiarStock(this)">➕ Poner en Stock</button>
-</div>
-<div class="fruta-card" data-nombre="Rumble Trueno" data-stock="false" data-precio="$2,100,000">
-<div class="fruta-top"><h3>Rumble (Trueno)</h3><span class="tipo">Elemental</span></div>
-<p class="precio">💰 $2,100,000 | 2,100 R$</p>
-<p class="tiempo-stock">⏱️ Ciclo Stock: 4h</p>
-<button class="btn-toggle-stock" onclick="cambiarStock(this)">➕ Poner en Stock</button>
-</div>
-</div>
-</section>
-<section class="tablero epica">
-<div class="tablero-titulo">
-<h2>🔮 FRUTAS ÉPICAS</h2>
-<span>Muy Versátiles</span>
-</div>
-<div class="grid-frutas">
-<div class="fruta-card" data-nombre="Magma" data-stock="false" data-precio="$850,000">
-<div class="fruta-top"><h3>Magma</h3><span class="tipo">Elemental</span></div>
-<p class="precio">💰 $850,000 | 1,300 R$</p>
-<p class="tiempo-stock">⏱️ Ciclo Stock: 4h</p>
-<button class="btn-toggle-stock" onclick="cambiarStock(this)">➕ Poner en Stock</button>
-</div>
-<div class="fruta-card" data-nombre="Ghost Fantasma" data-stock="false" data-precio="$940,000">
-<div class="fruta-top"><h3>Ghost (Fantasma)</h3><span class="tipo">Natural</span></div>
-<p class="precio">💰 $940,000 | 1,275 R$</p>
-<p class="tiempo-stock">⏱️ Ciclo Stock: 4h</p>
-<button class="btn-toggle-stock" onclick="cambiarStock(this)">➕ Poner en Stock</button>
-</div>
-</div>
-</section>
-<section class="tablero rara">
-<div class="tablero-titulo">
-<h2>💎 FRUTAS RARAS</h2>
-<span>Ideales para Farmear</span>
-</div>
-<div class="grid-frutas">
-<div class="fruta-card" data-nombre="Light Luz" data-stock="true" data-precio="$650,000">
-<div class="fruta-top"><h3>Light (Luz)</h3><span class="tipo">Elemental</span></div>
-<p class="precio">💰 $650,000 | 1,100 R$</p>
-<p class="tiempo-stock">⏱️ Ciclo Stock: 4h</p>
-<button class="btn-toggle-stock activo" onclick="cambiarStock(this)">✅ En Stock</button>
-</div>
-<div class="fruta-card" data-nombre="Ice Hielo" data-stock="false" data-precio="$350,000">
-<div class="fruta-top"><h3>Ice (Hielo)</h3><span class="tipo">Elemental</span></div>
-<p class="precio">💰 $350,000 | 750 R$</p>
-<p class="tiempo-stock">⏱️ Ciclo Stock: 4h</p>
-<button class="btn-toggle-stock" onclick="cambiarStock(this)">➕ Poner en Stock</button>
-</div>
-</div>
-</section>
-<section class="tablero comun">
-<div class="tablero-titulo">
-<h2>🍃 FRUTAS COMUNES</h2>
-<span>Básicas / Económicas</span>
-</div>
-<div class="grid-frutas">
-<div class="fruta-card" data-nombre="Rocket Cohete" data-stock="true" data-precio="$5,000">
-<div class="fruta-top"><h3>Rocket (Cohete)</h3><span class="tipo">Natural</span></div>
-<p class="precio">💰 $5,000 | 50 R$</p>
-<p class="tiempo-stock">⏱️ Ciclo Stock: 4h</p>
-<button class="btn-toggle-stock activo" onclick="cambiarStock(this)">✅ En Stock</button>
-</div>
-<div class="fruta-card" data-nombre="Spin Giro" data-stock="false" data-precio="$7,500">
-<div class="fruta-top"><h3>Spin (Giro)</h3><span class="tipo">Natural</span></div>
-<p class="precio">💰 $7,500 | 75 R$</p>
-<p class="tiempo-stock">⏱️ Ciclo Stock: 4h</p>
-<button class="btn-toggle-stock" onclick="cambiarStock(this)">➕ Poner en Stock</button>
-</div>
-</div>
-</section>
-</main>
-<script src="script.js"></script>
-</body>
-</html>
+<div class="fruta-card" data-nombre="Blizzard Ventisca" data-normal="false" data-mirage="false" data-precio="$2,400,000"><div class="fruta-top"><h3>Blizzard</h3><span class="tipo">Elemental</span></div><p class="precio">💰 $2,400,000 | 2,250 R$</p><div class="estado-publico"></div><div class="botones-admin oculto"><button class="btn-st btn-norm" onclick="toggleTienda(this,'normal')">➕ Normal</button><button class="btn-st btn-mir" onclick="toggleTienda(this,'mirage')">🏝️ Mirage</button></div></div>
+<div class="fruta-card" data-nombre="Pain Dolor" data-normal="false" data-mirage="false" data-precio="$2,300,000"><div class="fruta-top"><h3>Pain</h3><span class="tipo">Natural</span></div><p class="precio">💰 $2,300,000 | 2,200 R$</p><div class="estado-publico"></div><div class="botones-admin oculto"><button class="btn-st btn-norm" onclick="toggleTienda(this,'normal')">➕ Normal</button><button class="btn-st btn-mir" onclick="toggleTienda(this,'mirage')">🏝️ Mirage</button></div></div>
+<div class="fruta-card" data-nombre="Rumble Trueno" data-normal="false" data-mirage="false" data-precio="$2,100,000"><div class="fruta-top"><h3>Rumble</h3><span class="tipo">Elemental</span></div><p class="precio">💰 $2,100,000 | 2,100 R$</p><div class="estado-publico"></div><div class="botones-admin oculto"><button class="btn-st btn-norm" onclick="toggleTienda(this,'normal')">➕ Normal</button><button class="btn-st btn-mir" onclick="toggleTienda(this,'mirage')">🏝️ Mirage</button></div></div>
