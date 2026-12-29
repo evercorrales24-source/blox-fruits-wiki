@@ -1,0 +1,92 @@
+:root{
+  --bg:#05070a;
+  --texto:#e8eef5;
+  --suave:#8fa3b8;
+  --mitica:#ffcc00;
+  --legendaria:#ff4d4d;
+  --epica:#a855f7;
+  --rara:#3b82f6;
+  --comun:#94a3b8;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:radial-gradient(1200px 600px at 50% -10%,#1b2a3d 0%,var(--bg) 60%);
+  color:var(--texto);
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+
+.hero{text-align:center;padding:48px 20px 24px}
+.hero h1{
+  font-size:clamp(1.6rem,4vw,2.6rem);
+  font-weight:700;
+  letter-spacing:-.02em;
+  background:linear-gradient(90deg,#fff,#4da3ff);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.sub{color:var(--suave);font-size:.9rem;margin-top:8px}
+
+.contenedor{max-width:1100px;margin:0 auto;padding:0 20px 60px}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:16px;
+}
+
+.card{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:18px;
+  padding:20px;
+  backdrop-filter:blur(8px);
+  transition:transform .18s ease,border-color .18s ease;
+  will-change:transform;
+}
+.card:hover{transform:translateY(-3px)}
+
+.card .nombre{font-size:1.15rem;font-weight:600;margin-bottom:6px}
+.card .precio{color:var(--suave);font-size:.95rem;margin-bottom:14px}
+
+.rareza{
+  display:inline-block;
+  font-size:.7rem;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  margin-bottom:10px;
+  opacity:.85;
+}
+
+.estado{
+  display:inline-block;
+  font-size:.78rem;
+  font-weight:600;
+  padding:5px 12px;
+  border-radius:999px;
+  letter-spacing:.02em;
+}
+.en-stock{color:#2ee6a8;background:rgba(46,230,168,.12);border:1px solid rgba(46,230,168,.3)}
+.sin-stock{color:#ff6b6b;background:rgba(255,107,107,.12);border:1px solid rgba(255,107,107,.3)}
+
+/* Rarezas: borde y brillo */
+.mitica{border-color:var(--mitica);box-shadow:0 0 15px rgba(255,204,0,.2)}
+.mitica .rareza{color:var(--mitica)}
+
+.legendaria{border-color:var(--legendaria);box-shadow:0 0 15px rgba(255,77,77,.2)}
+.legendaria .rareza{color:var(--legendaria)}
+
+.epica{border-color:var(--epica);box-shadow:0 0 15px rgba(168,85,247,.2)}
+.epica .rareza{color:var(--epica)}
+
+.rara{border-color:var(--rara);box-shadow:0 0 15px rgba(59,130,246,.2)}
+.rara .rareza{color:var(--rara)}
+
+.comun{border-color:var(--comun)}
+.comun .rareza{color:var(--comun)}
+
+.vacio{text-align:center;color:var(--suave);padding:40px 0;grid-column:1/-1}
