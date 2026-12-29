@@ -79,7 +79,7 @@ footer button{margin-top:8px;background:#1e293b;border:1px solid #38bdf8;color:#
 <header class="top">
 <h1>🏴‍☠️ BLOX FRUITS WIKI, STOCK & TRADES</h1>
 <p id="fecha" class="fecha">Cargando...</p>
-<p id="api-status" class="api-msg">🔄 Sincronizando APIs de Stock y Trades...</p>
+<p id="api-status" class="api-msg">🔄 Sincronizando en vivo...</p>
 <div id="admin-bar" class="admin-bar oculto"><span>👑 MODO ADMIN</span><button onclick="logoutAdmin()">Salir</button></div>
 <div class="tabs">
 <button id="b-wiki" class="tab on" onclick="verTab('wiki')">🔥 Stock & Wiki (42)</button>
@@ -95,7 +95,7 @@ footer button{margin-top:8px;background:#1e293b;border:1px solid #38bdf8;color:#
 <div class="filtros">
 <input type="text" id="buscador" placeholder="🔍 Buscar fruta..." onkeyup="filtrar()">
 <button id="b-solo" class="btn-f" onclick="toggleSolo()">🔥 Solo Stock: OFF</button>
-<button id="btn-api" class="btn-f" onclick="syncAPIs()">🔄 Sync API</button>
+<button id="btn-api" class="btn-f" onclick="syncAPIs()">🔄 Sync En Vivo</button>
 </div>
 </section>
 <main id="tableros" class="wrap"></main>
@@ -116,7 +116,7 @@ footer button{margin-top:8px;background:#1e293b;border:1px solid #38bdf8;color:#
 <div class="veredicto"><div id="v-tit" style="font-size:1.2rem;font-weight:bold;color:#94a3b8;">Elige frutas arriba</div><p id="v-sub" style="font-size:.82rem;color:#94a3b8;margin-top:4px;">Calcula Win/Fair/Lose y la regla del 40%</p></div>
 </section>
 </div>
-<footer><p>Wiki Blox Fruits • Stock & Trades API</p><button onclick="loginAdmin()">🔒 Modo Admin</button></footer>
-<script src="script.js?v=20"></script>
+<footer><p>Wiki Blox Fruits • Stock & Trades En Vivo</p><button onclick="loginAdmin()">🔒 Modo Admin</button></footer>
+<script src="script.js?v=30"></script>
 </body>
 </html>
