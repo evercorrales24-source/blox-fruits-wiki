@@ -75,7 +75,6 @@ body{background-color:#080b12;color:#f0f6fc;padding:16px;}
 .btn-st.activo-norm{background-color:#d97706;border-color:#fbbf24;color:#fff;}
 .btn-st.activo-mir{background-color:#0891b2;border-color:#22d3ee;color:#fff;}
 .btn-val{border-color:#a855f7;color:#d8b4fe;}
-/* CALCULADORA DE TRADES */
 .trade-box{max-width:1100px;margin:0 auto;background-color:#0f172a;border:2px solid #a855f7;border-radius:16px;padding:18px;box-shadow:0 0 18px rgba(168,85,247,0.2);}
 .trade-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:16px;}
 .lado-trade{background-color:#1e293b;border:1px solid #334155;border-radius:12px;padding:14px;}
@@ -90,7 +89,7 @@ body{background-color:#080b12;color:#f0f6fc;padding:16px;}
 .resumen-lado{font-size:0.88rem;color:#cbd5e1;line-height:1.5;}
 .resultado-veredicto{text-align:center;padding:14px;border-radius:12px;background-color:#1e293b;border:1px solid #475569;margin-bottom:16px;}
 .veredicto-badge{font-size:1.3rem;font-weight:bold;margin-bottom:4px;}
-.selector-trade{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:12px;}
+.selector-trade{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:14px;}
 .selector-trade select,.selector-trade button{padding:10px 14px;border-radius:8px;border:1px solid #475569;background-color:#1e293b;color:#fff;font-weight:bold;cursor:pointer;}
 .btn-add-tu{border-color:#38bdf8!important;color:#38bdf8!important;}
 .btn-add-su{border-color:#f472b6!important;color:#f472b6!important;}
@@ -109,7 +108,6 @@ body{background-color:#080b12;color:#f0f6fc;padding:16px;}
 <button id="tab-trade" class="tab-btn" onclick="cambiarVista('trade')">⚖️ Calculadora de Trades</button>
 </nav>
 </header>
-
 <div id="vista-wiki">
 <section class="encabezado" style="margin-bottom:18px;">
 <div class="doble-panel">
@@ -130,6 +128,5 @@ body{background-color:#080b12;color:#f0f6fc;padding:16px;}
 </section>
 <main id="contenedor-tableros" class="contenedor-tableros"></main>
 </div>
-
 <div id="vista-trade" class="oculto">
 <section class="trade-box">
